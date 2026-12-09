@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  profile      Profile?
+  sessions     AdminSession[]
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  adminId   String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId, expiresAt])
+}
+
+model Profile {
+  id              String           @id @default(cuid())
+  ownerId         String           @unique
+  slug            String           @unique
+  name            String           @default("Your name")
+  bio             String           @default("")
+  avatarUrl       String?
+  theme           String           @default("paper")
+  backgroundColor String           @default("#f5f2eb")
+  buttonStyle     String           @default("solid")
+  fontFamily      String           @default("sans")
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  owner           Admin            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  links           Link[]
+  events          AnalyticsEvent[]
+}
+
+model Link {
+  id           String           @id @default(cuid())
+  profileId    String
+  title        String
+  url          String
+  description  String?
+  thumbnailUrl String?
+  videoPreviewUrl String?
+  accessLabel  String?
+  kind         String           @default("LINK")
+  icon         String           @default("link")
+  isEnabled    Boolean          @default(true)
+  newTab       Boolean          @default(true)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  profile      Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  events       AnalyticsEvent[]
+
+  @@index([profileId, createdAt])
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  profileId String
+  linkId    String?
+  type      String
+  createdAt DateTime @default(now())
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  link      Link?    @relation(fields: [linkId], references: [id], onDelete: SetNull)
+
+  @@index([profileId, type, createdAt])
+  @@index([linkId, type, createdAt])
+}
