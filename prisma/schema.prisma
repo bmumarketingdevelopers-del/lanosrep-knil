@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model Admin {
@@ -46,22 +47,22 @@ model Profile {
 }
 
 model Link {
-  id           String           @id @default(cuid())
-  profileId    String
-  title        String
-  url          String
-  description  String?
-  thumbnailUrl String?
+  id              String           @id @default(cuid())
+  profileId       String
+  title           String
+  url             String
+  description     String?
+  thumbnailUrl    String?
   videoPreviewUrl String?
-  accessLabel  String?
-  kind         String           @default("LINK")
-  icon         String           @default("link")
-  isEnabled    Boolean          @default(true)
-  newTab       Boolean          @default(true)
-  createdAt    DateTime         @default(now())
-  updatedAt    DateTime         @updatedAt
-  profile      Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
-  events       AnalyticsEvent[]
+  accessLabel     String?
+  kind            String           @default("LINK")
+  icon            String           @default("link")
+  isEnabled       Boolean          @default(true)
+  newTab          Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  profile         Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  events          AnalyticsEvent[]
 
   @@index([profileId, createdAt])
 }

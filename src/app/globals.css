@@ -107,6 +107,11 @@ a { color: inherit; text-decoration: none; }
 .login-form input::placeholder,.field-label input::placeholder { color: #b0aea6; }
 .password-label { display: flex; justify-content: space-between; align-items: center; }
 .password-label span { display: inline-flex; align-items: center; gap: 4px; color: #97958d; font-size: 9px; font-weight: 500; }
+.password-input-wrap { position: relative; margin: 7px 0 17px; }
+.login-form .password-input-wrap input { margin: 0; padding-right: 42px; }
+.password-visibility-toggle { position: absolute; top: 50%; right: 7px; width: 32px; height: 32px; display: grid; place-items: center; transform: translateY(-50%); border: 0; border-radius: 6px; color: #77786f; background: transparent; cursor: pointer; }
+.password-visibility-toggle:hover { color: #425b46; background: #f1f2eb; }
+.password-visibility-toggle:focus-visible { outline: 2px solid #718665; outline-offset: 1px; }
 .login-submit { width: 100%; justify-content: space-between; margin-top: 2px; padding: 0 13px 0 17px; }
 .login-note { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 21px 0 0; color: #99968e; font-size: 10px; }
 .login-note svg { color: #b68165; }
