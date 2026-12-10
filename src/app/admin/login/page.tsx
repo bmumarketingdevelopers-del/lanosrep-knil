@@ -24,9 +24,23 @@ export default function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
-      const result = await response.json();
+      let result: unknown;
+      try {
+        result = await response.json();
+      } catch {
+        setError("The server returned an unexpected response. Check the deployment logs.");
+        return;
+      }
+
       if (!response.ok) {
-        setError(result.error || "Could not sign in.");
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : "Could not sign in.";
+        setError(message);
         return;
       }
       router.replace("/admin");
