@@ -1,4 +1,4 @@
-# the promise-links
+# promise-links
 
 A lightweight, single-owner link-in-bio app. This standalone Next.js project is separate from the sbwears storefront.
 

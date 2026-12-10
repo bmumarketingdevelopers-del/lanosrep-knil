@@ -209,7 +209,7 @@ export default function Dashboard({ initialProfile, initialAnalytics, email }: P
     <main className="studio-shell">
       <aside className="studio-sidebar">
         <Link className="brand-lockup studio-brand" href="/">
-          <span className="brand-glyph">p.</span><span>the promise-links</span>
+          <span className="brand-glyph">p.</span><span>promise-links</span>
         </Link>
         <div className="sidebar-profile">
           <div className="sidebar-avatar">{profile.name.charAt(0).toUpperCase()}</div>
@@ -372,7 +372,7 @@ export default function Dashboard({ initialProfile, initialAnalytics, email }: P
                     ))}
                     {activeLinks === 0 && <div className="preview-link preview-link-placeholder">Your links will appear here</div>}
                   </div>
-                  <div className="preview-footer">made with <strong>the promise-links</strong> <span>✳</span></div>
+                  <div className="preview-footer">made with <strong>promise-links</strong> <span>✳</span></div>
                 </div>
                 <div className="phone-home-indicator" />
               </div>

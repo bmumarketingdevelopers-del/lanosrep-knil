@@ -88,7 +88,7 @@ export default async function PublicProfilePage({ params }: PageProps) {
 
         <footer className="public-footer">
           <span>made with</span>
-          <span className="footer-mark">the promise-links</span>
+          <span className="footer-mark">promise-links</span>
           <span className="footer-spark">✳</span>
         </footer>
       </section>
