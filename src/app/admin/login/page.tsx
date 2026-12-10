@@ -57,8 +57,8 @@ export default function LoginPage() {
       <div className="login-decoration login-decoration-two" />
       <div className="login-topbar">
         <Link className="brand-lockup" href="/">
-          <span className="brand-glyph">l.</span>
-          <span>littlelink</span>
+          <span className="brand-glyph">p.</span>
+          <span>the promise-links</span>
         </Link>
         <Link className="back-home" href="/">
           <ArrowLeft size={15} /> Back home

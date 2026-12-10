@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <main className="home-shell">
       <header className="home-header">
-        <Link className="brand-lockup" href="/"><span className="brand-glyph">l.</span><span>littlelink</span></Link>
+        <Link className="brand-lockup" href="/"><span className="brand-glyph">p.</span><span>the promise-links</span></Link>
         <nav><a href="#how-it-works">How it works</a><Link href="/admin/login">Sign in <ArrowUpRight size={14} /></Link></nav>
       </header>
 
@@ -29,7 +29,7 @@ export default function Home() {
               <p>Designer, plant person<br />& collector of little joys.</p>
               <div className="mock-link-stack">{["A little bit of everything", "My latest work", "Come say hello"].map((label, index) => <div className="mock-link" key={label}><span className="mock-link-icon">{index === 1 ? <LinkIcon size={15} /> : index === 2 ? <Globe2 size={15} /> : <Sparkles size={15} />}</span><span>{label}</span><ArrowUpRight size={14} /></div>)}</div>
               <div className="mock-social-row"><span>ig</span><span>in</span><span>✳</span></div>
-              <p className="mock-footer">a little home by <strong>littlelink</strong></p>
+              <p className="mock-footer">a little home by <strong>the promise-links</strong></p>
             </div>
           </div>
           <div className="floating-note note-bottom"><span className="note-check"><Check size={13} /></span><span>one link. all of you.</span></div>
@@ -45,7 +45,7 @@ export default function Home() {
           <article><span className="feature-icon feature-icon-green"><Globe2 size={19} /></span><h3>Yours to share</h3><p>Make one memorable page, then put your personal URL anywhere you want to be found.</p></article>
         </div>
       </section>
-      <footer className="home-footer"><Link className="brand-lockup" href="/"><span className="brand-glyph">l.</span><span>littlelink</span></Link><span>Made for your many little worlds.</span><Link href="/admin/login">Your private space <ArrowRight size={14} /></Link></footer>
+      <footer className="home-footer"><Link className="brand-lockup" href="/"><span className="brand-glyph">p.</span><span>the promise-links</span></Link><span>Made for your many little worlds.</span><Link href="/admin/login">Your private space <ArrowRight size={14} /></Link></footer>
     </main>
   );
 }

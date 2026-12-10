@@ -209,7 +209,7 @@ export default function Dashboard({ initialProfile, initialAnalytics, email }: P
     <main className="studio-shell">
       <aside className="studio-sidebar">
         <Link className="brand-lockup studio-brand" href="/">
-          <span className="brand-glyph">l.</span><span>littlelink</span>
+          <span className="brand-glyph">p.</span><span>the promise-links</span>
         </Link>
         <div className="sidebar-profile">
           <div className="sidebar-avatar">{profile.name.charAt(0).toUpperCase()}</div>
@@ -228,7 +228,7 @@ export default function Dashboard({ initialProfile, initialAnalytics, email }: P
         <div className="sidebar-bottom">
           <a className="sidebar-public-link" href={publicHref} target="_blank" rel="noreferrer">
             <span className="sidebar-public-icon"><Globe2 size={16} /></span>
-            <span><strong>My public page</strong><small>littlelink.me/{profile.slug}</small></span>
+            <span><strong>My public page</strong><small>promise-links.vercel.app/{profile.slug}</small></span>
             <ExternalLink size={14} />
           </a>
           <div className="sidebar-account">
@@ -300,7 +300,7 @@ export default function Dashboard({ initialProfile, initialAnalytics, email }: P
                     <label className="field-label">Display name<input value={profile.name} maxLength={80} onChange={(event) => setProfile({ ...profile, name: event.target.value })} /></label>
                     <label className="field-label">Short bio<textarea value={profile.bio} maxLength={240} rows={4} onChange={(event) => setProfile({ ...profile, bio: event.target.value })} /><span className="field-hint">{profile.bio.length}/240 characters</span></label>
                     <label className="field-label">Profile image URL<input value={profile.avatarUrl} placeholder="https://..." onChange={(event) => setProfile({ ...profile, avatarUrl: event.target.value })} /><span className="field-hint">Use a public HTTPS image URL.</span></label>
-                    <label className="field-label">Your page URL<div className="slug-field"><span>littlelink.me/</span><input value={profile.slug} maxLength={30} onChange={(event) => setProfile({ ...profile, slug: event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") })} /></div></label>
+                    <label className="field-label">Your page URL<div className="slug-field"><span>promise-links.vercel.app/</span><input value={profile.slug} maxLength={30} onChange={(event) => setProfile({ ...profile, slug: event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") })} /></div></label>
                     <button className="primary-button save-button" disabled={busy} onClick={() => void saveProfile({})}><Save size={16} /> Save profile</button>
                   </div>
                 </section>
@@ -372,7 +372,7 @@ export default function Dashboard({ initialProfile, initialAnalytics, email }: P
                     ))}
                     {activeLinks === 0 && <div className="preview-link preview-link-placeholder">Your links will appear here</div>}
                   </div>
-                  <div className="preview-footer">made with <strong>littlelink</strong> <span>✳</span></div>
+                  <div className="preview-footer">made with <strong>the promise-links</strong> <span>✳</span></div>
                 </div>
                 <div className="phone-home-indicator" />
               </div>
